@@ -2,19 +2,30 @@
   "name": "link-jack",
   "version": "1.0.0",
   "description": "",
-  "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "tsx watch src/index.ts",
+    "dev": "tsx watch src/server.ts",
     "build": "tsc",
-    "start": "node dist/index.js"
+    "start": "node dist/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Mahred1/link-jack.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/Mahred1/link-jack/issues"
+  },
+  "homepage": "https://github.com/Mahred1/link-jack#readme",
   "dependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.6.12",
     "express": "^5.3.0"
   },
   "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/node": "^26.6.12"
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
   }
 }
