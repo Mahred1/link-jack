@@ -9,5 +9,5 @@ capabilities {
   id String @id @onCreate(uuid())
   redirect String
   createdAt DateTime @default(now())
-  updatedAt DateTime @onUpdate(now())
+  updatedAt DateTime? @onUpdate(now())
  }

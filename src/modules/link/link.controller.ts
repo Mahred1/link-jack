@@ -10,3 +10,4 @@ export const getLink: RequestHandler<linkParams> =async  (req, res) => {
 
   res.status(302).redirect(`${redirect}`)
 };
+

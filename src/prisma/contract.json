@@ -40,7 +40,7 @@
                 }
               },
               "updatedAt": {
-                "nullable": false,
+                "nullable": true,
                 "type": {
                   "codecId": "pg/timestamptz-date@1",
                   "kind": "scalar",
@@ -106,7 +106,7 @@
                 "updatedAt": {
                   "codecId": "pg/timestamptz-date@1",
                   "dataType": "pg/timestamptz",
-                  "nullable": false,
+                  "nullable": true,
                   "typeParams": {
                     "precision": 3
                   }
@@ -127,7 +127,7 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "20beffaaa752747d2845f162b0564f96ba015b4dd71feef1ea6c174efb847413"
+    "storageHash": "36971d0f69c38265a6b1bc506b2cd5e84658230bc37a7f3ee677085bdcb37da1"
   },
   "execution": {
     "executionHash": "187829f404e3093e07dbea54152bed8435bd67cf5af653eb33b1196cb6518282",
