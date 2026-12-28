@@ -5,6 +5,6 @@ const router = express.Router()
 
 
 router.get('/:id',getLink)
-router.post('/create',createLink)
+router.post('/',createLink)
 
 export default router
