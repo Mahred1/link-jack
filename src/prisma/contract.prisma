@@ -7,7 +7,7 @@ capabilities {
 }
  model Link {
   id String @id @onCreate(uuid())
-  redirect String
+  longUrl String
   createdAt DateTime @default(now())
   updatedAt DateTime? @onUpdate(now())
  }

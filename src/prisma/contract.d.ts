@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'36971d0f69c38265a6b1bc506b2cd5e84658230bc37a7f3ee677085bdcb37da1'>;
+  StorageHashBase<'5c877651e727bd3bcd45325fd8f1b640d1d46028c0ae5451a464e16fdb539dcf'>;
 export type ExecutionHash =
   ExecutionHashBase<'187829f404e3093e07dbea54152bed8435bd67cf5af653eb33b1196cb6518282'>;
 export type ProfileHash =
@@ -327,7 +327,7 @@ export namespace Models {
   export type public_Link = {
     createdAt: FieldOutputTypes['public']['Link']['createdAt'];
     id: FieldOutputTypes['public']['Link']['id'];
-    redirect: FieldOutputTypes['public']['Link']['redirect'];
+    longUrl: FieldOutputTypes['public']['Link']['longUrl'];
     updatedAt: FieldOutputTypes['public']['Link']['updatedAt'];
     readonly [RelationKeys]?: never;
   };
@@ -373,7 +373,7 @@ type ContractBase = Omit<
                   readonly nullable: false;
                   readonly many: false;
                 };
-                readonly redirect: {
+                readonly longUrl: {
                   readonly dataType: 'pg/text';
                   readonly codecId: 'pg/text@1';
                   readonly nullable: false;
@@ -423,7 +423,7 @@ type ContractBase = Omit<
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
-              readonly redirect: {
+              readonly longUrl: {
                 readonly nullable: false;
                 readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
               };
@@ -443,7 +443,7 @@ type ContractBase = Omit<
               readonly fields: {
                 readonly createdAt: { readonly column: 'createdAt' };
                 readonly id: { readonly column: 'id' };
-                readonly redirect: { readonly column: 'redirect' };
+                readonly longUrl: { readonly column: 'longUrl' };
                 readonly updatedAt: { readonly column: 'updatedAt' };
               };
             };

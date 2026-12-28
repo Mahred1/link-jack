@@ -1,0 +1,78 @@
+[
+  {
+    "id": "renameColumn.Link.redirect",
+    "label": "Rename column \"Link\".\"redirect\" to \"longUrl\"",
+    "operationClass": "widening",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "longUrl",
+        "table": "Link"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"redirect\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Link",
+          "redirect"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"redirect\" on \"Link\""
+        }
+      },
+      {
+        "description": "ensure column \"longUrl\" does not exist",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Link",
+          "longUrl"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"longUrl\" on \"Link\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "rename column \"redirect\" to \"longUrl\"",
+        "sql": "ALTER TABLE \"public\".\"Link\" RENAME COLUMN \"redirect\" TO \"longUrl\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"longUrl\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Link",
+          "longUrl"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"longUrl\" on \"Link\""
+        }
+      },
+      {
+        "description": "verify column \"redirect\" no longer exists",
+        "sql": "SELECT NOT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Link",
+          "redirect"
+        ],
+        "expectation": {
+          "expects": "absent",
+          "object": "column \"redirect\" on \"Link\""
+        }
+      }
+    ]
+  }
+]
