@@ -31,6 +31,6 @@ export const createLink: RequestHandler = async (req, res) => {
  const encodedId = encodeId(id)
 
   res.status(201).json({
-    link: `localhost:3002/link/${encodedId}`,
+    link: `localhost:3002/${encodedId}`,
   });
 };

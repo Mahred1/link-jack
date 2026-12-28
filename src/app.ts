@@ -8,4 +8,4 @@ export const app = express()
 
 app.use(express.json())
 
-app.use('/link',linkRouter)
+app.use('/',linkRouter)
