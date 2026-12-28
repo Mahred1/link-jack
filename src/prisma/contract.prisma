@@ -6,7 +6,7 @@ capabilities {
   +postgresDriver
 }
  model Link {
-  id String @id @onCreate(uuid())
+  id Int @id @default(autoincrement())
   longUrl String
   createdAt DateTime @default(now())
   updatedAt DateTime? @onUpdate(now())

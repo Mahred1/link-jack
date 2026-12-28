@@ -1,0 +1,136 @@
+[
+  {
+    "id": "alterType.Link.id",
+    "label": "Alter type of \"Link\".\"id\" to int4",
+    "operationClass": "destructive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "id",
+        "table": "Link"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Link",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"Link\""
+        }
+      }
+    ],
+    "execute": [
+      {
+        "description": "alter type of \"id\" to int4",
+        "sql": "ALTER TABLE \"public\".\"Link\" ALTER COLUMN \"id\" TYPE int4 USING \"id\"::int4",
+        "meta": {
+          "convertedColumn": {
+            "table": "Link",
+            "column": "id",
+            "by": "cast"
+          }
+        }
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"id\" has type \"integer\"",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attribute\" AS \"a\" INNER JOIN \"pg_class\" AS \"c\" ON \"c\".\"oid\" = \"a\".\"attrelid\" INNER JOIN \"pg_namespace\" AS \"n\" ON \"n\".\"oid\" = \"c\".\"relnamespace\" WHERE (\"n\".\"nspname\" = $1 AND \"c\".\"relname\" = $2 AND \"a\".\"attname\" = $3 AND (format_type(\"a\".\"atttypid\", \"a\".\"atttypmod\")) = $4 AND NOT (\"a\".\"attisdropped\"))) AS \"result\"",
+        "params": [
+          "public",
+          "Link",
+          "id",
+          "integer"
+        ]
+      }
+    ],
+    "meta": {
+      "warning": "TABLE_REWRITE"
+    }
+  },
+  {
+    "id": "setDefault.Link.id",
+    "label": "Set default on \"Link\".\"id\"",
+    "operationClass": "additive",
+    "target": {
+      "id": "postgres",
+      "details": {
+        "schema": "public",
+        "objectType": "column",
+        "name": "id",
+        "table": "Link"
+      }
+    },
+    "precheck": [
+      {
+        "description": "ensure column \"id\" exists",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"information_schema\".\"columns\" WHERE (\"table_schema\" = $1 AND \"table_name\" = $2 AND \"column_name\" = $3)) AS \"result\"",
+        "params": [
+          "public",
+          "Link",
+          "id"
+        ],
+        "expectation": {
+          "expects": "present",
+          "object": "column \"id\" on \"Link\""
+        }
+      },
+      {
+        "description": "ensure column \"id\" owns a sequence or no relation is named \"public\".\"Link_id_seq\" (rename that relation, or write this migration with migration new)",
+        "sql": "SELECT ((pg_get_serial_sequence($1, $2)::regclass) IS NOT NULL OR (to_regclass($3)) IS NULL) AS \"result\"",
+        "params": [
+          "\"public\".\"Link\"",
+          "id",
+          "\"public\".\"Link_id_seq\""
+        ]
+      }
+    ],
+    "execute": [
+      {
+        "description": "create sequence \"Link_id_seq\" owned by \"id\" unless the column owns one",
+        "sql": "DO $prisma$ BEGIN IF pg_get_serial_sequence('\"public\".\"Link\"', 'id')::regclass IS NULL THEN CREATE SEQUENCE \"public\".\"Link_id_seq\" AS integer; ALTER SEQUENCE \"public\".\"Link_id_seq\" OWNED BY \"public\".\"Link\".\"id\"; END IF; END $prisma$"
+      },
+      {
+        "description": "change the sequence column \"id\" owns to integer",
+        "sql": "DO $prisma$ BEGIN EXECUTE format('ALTER SEQUENCE %s AS integer', pg_get_serial_sequence('\"public\".\"Link\"', 'id')::regclass); END $prisma$"
+      },
+      {
+        "description": "set default on \"id\" to the sequence it owns",
+        "sql": "DO $prisma$ BEGIN EXECUTE format('ALTER TABLE %s ALTER COLUMN %I SET DEFAULT nextval(%L::regclass)', '\"public\".\"Link\"', 'id', pg_get_serial_sequence('\"public\".\"Link\"', 'id')::regclass::text); END $prisma$"
+      },
+      {
+        "description": "start the sequence column \"id\" owns past the largest \"id\"",
+        "sql": "SELECT setval(pg_get_serial_sequence('\"public\".\"Link\"', 'id')::regclass, GREATEST(COALESCE(MAX(\"id\"), 0), 0) + 1, false) FROM \"public\".\"Link\""
+      }
+    ],
+    "postcheck": [
+      {
+        "description": "verify column \"id\" takes its default from an attached sequence",
+        "sql": "SELECT EXISTS (SELECT 1 AS \"one\" FROM \"pg_attrdef\" AS \"d\" INNER JOIN \"pg_attribute\" AS \"a\" ON (\"a\".\"attrelid\" = \"d\".\"adrelid\" AND \"a\".\"attnum\" = \"d\".\"adnum\") INNER JOIN \"pg_depend\" AS \"dep\" ON \"dep\".\"objid\" = \"d\".\"oid\" WHERE (\"d\".\"adrelid\" = to_regclass($1) AND \"a\".\"attname\" = $2 AND \"dep\".\"classid\" = 'pg_attrdef'::regclass AND \"dep\".\"refclassid\" = 'pg_class'::regclass AND \"dep\".\"refobjid\" = pg_get_serial_sequence($3, $4)::regclass)) AS \"result\"",
+        "params": [
+          "\"public\".\"Link\"",
+          "id",
+          "\"public\".\"Link\"",
+          "id"
+        ]
+      },
+      {
+        "description": "verify column \"id\" owns a sequence of type integer",
+        "sql": "SELECT ((pg_get_serial_sequence($1, $2)::regclass) IS NOT NULL AND EXISTS (SELECT 1 AS \"one\" FROM \"pg_sequence\" AS \"s\" WHERE (\"s\".\"seqrelid\" = pg_get_serial_sequence($1, $2)::regclass AND \"s\".\"seqtypid\" = to_regtype($3)))) AS \"result\"",
+        "params": [
+          "\"public\".\"Link\"",
+          "id",
+          "integer"
+        ]
+      }
+    ]
+  }
+]
