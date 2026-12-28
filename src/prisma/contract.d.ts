@@ -18,9 +18,9 @@ import type {
 } from '@prisma/orm-postgres/contract-types';
 
 export type StorageHash =
-  StorageHashBase<'5c877651e727bd3bcd45325fd8f1b640d1d46028c0ae5451a464e16fdb539dcf'>;
+  StorageHashBase<'c2279b2fad164ad58b348374bc3f1b5aacb54691a549c60ce3f8d9543b511387'>;
 export type ExecutionHash =
-  ExecutionHashBase<'187829f404e3093e07dbea54152bed8435bd67cf5af653eb33b1196cb6518282'>;
+  ExecutionHashBase<'8268dbb8f60994bbecaf06c64810aef7cbd34411eb3d97d475a769c83d940498'>;
 export type ProfileHash =
   ProfileHashBase<'920532fde7341fbe4f5288c999ab3fa01252b7c83634ff4234ad3e8c751e2cc7'>;
 
@@ -368,9 +368,13 @@ type ContractBase = Omit<
                   readonly many: false;
                 };
                 readonly id: {
-                  readonly dataType: 'pg/text';
-                  readonly codecId: 'pg/text@1';
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
                   readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
                   readonly many: false;
                 };
                 readonly longUrl: {
@@ -421,7 +425,7 @@ type ContractBase = Omit<
               };
               readonly id: {
                 readonly nullable: false;
-                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
               };
               readonly longUrl: {
                 readonly nullable: false;
@@ -482,14 +486,6 @@ type ContractBase = Omit<
     readonly executionHash: ExecutionHash;
     readonly mutations: {
       readonly defaults: readonly [
-        {
-          readonly onCreate: { readonly id: 'uuidv4'; readonly kind: 'generator' };
-          readonly ref: {
-            readonly entry: 'Link';
-            readonly field: 'id';
-            readonly namespace: 'public';
-          };
-        },
         {
           readonly onUpdate: {
             readonly id: 'timestampNow';

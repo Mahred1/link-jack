@@ -28,7 +28,7 @@
               "id": {
                 "nullable": false,
                 "type": {
-                  "codecId": "pg/text@1",
+                  "codecId": "pg/int4@1",
                   "kind": "scalar"
                 }
               },
@@ -94,8 +94,12 @@
                   }
                 },
                 "id": {
-                  "codecId": "pg/text@1",
-                  "dataType": "pg/text",
+                  "codecId": "pg/int4@1",
+                  "dataType": "pg/int4",
+                  "default": {
+                    "expression": "autoincrement()",
+                    "kind": "function"
+                  },
                   "nullable": false
                 },
                 "longUrl": {
@@ -127,23 +131,12 @@
         "kind": "postgres-schema"
       }
     },
-    "storageHash": "5c877651e727bd3bcd45325fd8f1b640d1d46028c0ae5451a464e16fdb539dcf"
+    "storageHash": "c2279b2fad164ad58b348374bc3f1b5aacb54691a549c60ce3f8d9543b511387"
   },
   "execution": {
-    "executionHash": "187829f404e3093e07dbea54152bed8435bd67cf5af653eb33b1196cb6518282",
+    "executionHash": "8268dbb8f60994bbecaf06c64810aef7cbd34411eb3d97d475a769c83d940498",
     "mutations": {
       "defaults": [
-        {
-          "onCreate": {
-            "id": "uuidv4",
-            "kind": "generator"
-          },
-          "ref": {
-            "entry": "Link",
-            "field": "id",
-            "namespace": "public"
-          }
-        },
         {
           "onUpdate": {
             "id": "timestampNow",
