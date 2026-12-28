@@ -10,5 +10,5 @@ export function encodeId(id: number) {
 
 export function decodeId (encodedId:string){
     const decodedId = sqids.decode(encodedId)
-    return decodedId.at(0)
+    return decodedId?.at(0)
 }
