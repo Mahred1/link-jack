@@ -1,13 +1,13 @@
 import { db } from "../../prisma/db"
 
 export const getLink = async (id:string)=>{
-    const link = await db.orm.public.Link.where({id}).select('redirect').first()
-    return link?.redirect
+    const link = await db.orm.public.Link.where({id}).select('longUrl').first()
+    return link?.longUrl
 }
 
-export const createLink = async (redirect:string)=>{
+export const createLink = async (longUrl:string)=>{
     const link = await db.orm.public.Link.create({
-        redirect
+        longUrl
     })
     return link
 } 

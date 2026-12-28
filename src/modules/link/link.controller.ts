@@ -6,20 +6,20 @@ type linkParams = {
 
 export const getLink: RequestHandler<linkParams> =async  (req, res) => {
   const id = req.params.id;
-  const redirect = await linkService.getLink(id)
+  const longUrl = await linkService.getLink(id)
 
-  return res.status(302).redirect(`http://${redirect?.trim()}`)
+  return res.status(302).redirect(`http://${longUrl?.trim()}`)
 };
 
 
 export const createLink:RequestHandler =async(req,res)=>{
-  const redirect = await req.body.redirect
+  const longUrl = await req.body.longUrl
 
-  if(!redirect){
-    return res.sendStatus(500).json({redirect})
+  if(!longUrl){
+    return res.sendStatus(500).json({longUrl})
   
   }
-  const link = await linkService.createLink(redirect)
+  const link = await linkService.createLink(longUrl)
 
   res.status(201).json({
     link:`localhost:3002/link/${link.id}`
