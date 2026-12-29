@@ -1,19 +1,18 @@
-import z, { success, ZodSchema } from "zod";
-import { linkBodySchema } from "../modules/link/link.schema";
 import { NextFunction, Request, Response } from "express";
-import { error } from "node:console";
+import z from "zod";
 
 type RequestProperty = "body" | "query" | "params";
 
-function validateSchema(schema: ZodSchema, property: RequestProperty = "body") {
+export function validateSchema(schema: z.ZodType, property: RequestProperty = "body") {
   return (req: Request, res: Response, next: NextFunction) => {
     const validatedResult = schema.safeParse(req[property]);
 
+    console.log(!validatedResult.success)
     if (!validatedResult.success) {
       return res.status(400).json({
         success: false,
         message: "Validation Failed",
-        errors: validatedResult.error.issues,
+        errors: validatedResult.error.issues.map(error=>error.message),
       });
     }
 
