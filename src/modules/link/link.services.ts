@@ -15,11 +15,11 @@ export const getLink = async (id: number) => {
     const cachedData = await redis.get(cacheKey);
 
     if (cachedData) {
+   
       const link: Link = JSON.parse(cachedData);
-      console.log("Cache Hit");
       return link.longUrl;
     }
-    console.log("Cache Miss");
+    
   } catch (err) {
     console.error("Redis get failed, falling back to database:", err);
   }
