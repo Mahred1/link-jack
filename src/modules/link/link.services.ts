@@ -1,12 +1,9 @@
-import { Scalars } from "@prisma/orm-framework/components/runtime";
 import { redis } from "../../lib/redis";
 import { db } from "../../prisma/db";
 import { linkCacheKeys } from "./link.cahce";
-import { LinkBody } from "./link.schema";
-import { Models } from "../../prisma/contract";
+import { Link } from "./link.types";
 
 
-type Link = Scalars<Models.public_Link>
 
 export const getLink = async (id: number) => {
   const cacheKey = linkCacheKeys.link(id);
